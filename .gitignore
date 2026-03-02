@@ -3,3 +3,7 @@ Project/in
 Project/tags
 Project/*out
 Project/test.cpp
+
+# Go project
+project-go/generator
+project-go/*.txt
