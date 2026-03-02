@@ -53,7 +53,6 @@ func questionSetGenerate(limit, number int) {
 	expressions := make(map[string]bool)
 	var exercises []string
 	var answers []Fraction
-	zero := NewFraction(0, 1, 0)
 
 	for attempts := 0; len(expressions) < number && attempts < 1000000; attempts++ {
 		prevSize := len(expressions)
@@ -92,7 +91,7 @@ func questionSetGenerate(limit, number int) {
 				case '*':
 					res = res.Mul(a[i])
 				case '/':
-					if a[i].Equal(zero) {
+					if a[i].IsZero() {
 						valid = false
 					} else {
 						res = res.Div(a[i])
